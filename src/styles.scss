@@ -1,1 +1,327 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'sass:color';
+
+
+
+@font-face {
+  font-family: 'google';
+  src: url('assets/fonts/GoogleSans-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+// ==========================================================================
+// Tokens
+// ==========================================================================
+
+$paper:       #ffffff;
+$ink:         #14171a;
+$muted:       #5b6470;
+$line:        #e2e4e8;
+$accent:      #1a1a1a;
+$accent-soft: #eef0fe;
+$accent-ink:  #414141;
+
+$font-display: 'Newsreader', Georgia, serif;
+$font-body:    'Inter', system-ui, sans-serif;
+$font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+$radius: 14px;
+$radius-sm: 8px;
+
+// ==========================================================================
+// Reset
+// ==========================================================================
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+h1{
+    font-family:'google'
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f1f4;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba($ink, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+  padding: 48px 20px;
+  font-family: $font-body;
+  color: $ink;
+}
+
+a { color: inherit; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+// ==========================================================================
+// Card shell
+// ==========================================================================
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: $paper;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: 0 1px 2px rgba($ink, 0.04), 0 16px 40px -20px rgba($ink, 0.25);
+  overflow: hidden;
+}
+
+.card__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid $line;
+  background: #fbfbfc;
+}
+
+.card__path {
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $muted;
+  letter-spacing: 0.01em;
+}
+
+.card__dots {
+  display: flex;
+  gap: 6px;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $line;
+  }
+
+  span:last-child {
+    background: $accent;
+  }
+ 
+}
+
+.card__label .uppercase {
+    text-transform: uppercase;
+}
+
+// ==========================================================================
+// Body: photo + intro
+// ==========================================================================
+
+.card__body {
+  display: flex;
+  gap: 24px;
+  padding: 32px;
+  align-items: flex-start;
+}
+
+.card__photo-wrap {
+  flex: 0 0 auto;
+}
+
+.card__photo {
+  width: 108px;
+  height: 108px;
+  object-fit: cover;
+  border-radius: $radius-sm;
+  border: 1px solid $line;
+  display: block;
+}
+
+.card__intro {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.card__eyebrow {
+  margin: 0 0 10px;
+  font-family: $font-mono;
+  font-size: 12.5px;
+  color: $muted;
+}
+
+.card__prompt {
+  color: $accent;
+}
+
+.card__cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 3px;
+  background: $ink;
+  vertical-align: -2px;
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.card__name {
+  margin: 0 0 10px;
+  font-family:  'google';
+  font-weight: 500;
+  font-size: 55px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.card__bio {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: $muted;
+  max-width: 34ch;
+}
+
+// ==========================================================================
+// Sections: tools / connect
+// ==========================================================================
+
+.card__section {
+  padding: 0 32px 28px;
+
+  &:last-child {
+    padding-bottom: 32px;
+  }
+}
+
+.card__label {
+  margin: 0 0 14px;
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: lowercase;
+  color: $ink;
+  letter-spacing: 0.02em;
+}
+
+.card__label-punct {
+  color: $accent;
+}
+
+// Tool chips, styled like agentic "tool call" badges
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-family: $font-mono;
+  font-size: 12.5px;
+  
+
+  color: $accent-ink;
+ 
+
+  &::before {
+    content: '-  ';
+    opacity: 0.55;
+  }
+}
+
+// Connect buttons
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: $radius-sm;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+.btn__arrow {
+  transition: transform 0.15s ease;
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(2px);
+}
+
+.btn--ink {
+  background: $ink;
+  color: $paper;
+
+  &:hover {
+    background: color.adjust($ink, $lightness: 8%);
+  }
+}
+
+.btn--accent {
+  background: $accent;
+  color: $paper;
+
+  &:hover {
+    background: $accent-ink;
+  }
+}
+
+// ==========================================================================
+// Responsive
+// ==========================================================================
+
+@media (max-width: 480px) {
+  .card__body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 24px;
+  }
+
+  .card__bio {
+    max-width: none;
+  }
+
+  .card__section {
+    padding: 0 24px 24px;
+    text-align: center;
+
+    &:last-child { padding-bottom: 28px; }
+  }
+
+  .chips,
+  .links {
+    justify-content: center;
+  }
+}
+
+// Respect reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .card__cursor {
+    animation: none;
+  }
+
+  .btn,
+  .btn__arrow {
+    transition: none;
+  }
+}
