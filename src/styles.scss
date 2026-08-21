@@ -49,13 +49,46 @@ body {
   align-items: center;
   justify-content: center;
   background: #f0f1f4;
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba($ink, 0.06) 1px, transparent 0);
+ 
   background-size: 22px 22px;
-  padding: 48px 20px;
+ padding:0px;
   font-family: $font-body;
   color: $ink;
+
 }
+
+
+.dots{
+   background-image:
+    radial-gradient(circle at 1px 1px, rgba(rgb(179, 179, 255), 0.5) 1px, transparent 1px);
+
+  background-size: 22px 22px;
+  background-repeat: repeat;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+    
+  animation: travel ;
+   animation-duration: 2s; 
+animation-timing-function: linear;
+   animation-iteration-count: infinite;
+}
+@keyframes  travel {
+ from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 200px 0;
+  }
+}
+
+
+
+
 
 a { color: inherit; }
 
@@ -111,10 +144,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .card__label .uppercase {
     text-transform: uppercase;
 }
-
-// ==========================================================================
-// Body: photo + intro
-// ==========================================================================
 
 .card__body {
   display: flex;
