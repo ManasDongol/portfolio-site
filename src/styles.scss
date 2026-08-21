@@ -72,7 +72,7 @@ body {
 
     
   animation: travel ;
-   animation-duration: 2s; 
+   animation-duration: 4s; 
 animation-timing-function: linear;
    animation-iteration-count: infinite;
 }
@@ -82,7 +82,7 @@ animation-timing-function: linear;
   }
 
   to {
-    background-position: 200px 0;
+    background-position: 220px 0;
   }
 }
 
@@ -163,6 +163,13 @@ ul { list-style: none; margin: 0; padding: 0; }
   border-radius: $radius-sm;
   border: 1px solid $line;
   display: block;
+}
+
+.main{
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  padding: 22px;
 }
 
 .card__intro {
