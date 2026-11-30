@@ -40,7 +40,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 body {
   min-height: 100vh;
-  background-image: linear-gradient(to top, rgb(69, 200, 219) 53%, #a2e4f3);
+  background-image: linear-gradient(to top, rgb(47, 78, 252) 53%, #5099ff);
   background-repeat: no-repeat;
   background-size: cover;
   font-family: $font-body;
@@ -102,7 +102,7 @@ body {
   border-radius: $radius;
   box-shadow:
     0 1px 2px rgba($ink, 0.05),
-    0 24px 60px -24px rgba(8, 70, 90, 0.45);
+    0 24px 60px -24px rgba(42, 27, 255, 0.45);
   overflow: hidden;
 
   // one orchestrated entrance: card rises, then its parts follow in order
@@ -191,7 +191,7 @@ body {
   font-family: $font-mono;
   font-size: 1rem;
   font-weight: 500;
-  color: $sky;
+  color: rgba(40, 89, 250, 0.963);
   animation: rise 0.7s $ease-out 0.5s both;
 }
 
@@ -241,9 +241,9 @@ body {
 .card__label {
   margin: 0 0 14px;
   font-family: $font-mono;
-  font-size: 0.78rem;
+  font-size: 0.96rem;
   font-weight: 500;
-  color: $muted;
+  color: rgb(47, 78, 252);
   letter-spacing: 0.02em;
 }
 
